@@ -3,58 +3,58 @@ import { body } from "express-validator";
 export const registerValidator = [
   body("display_name")
     .exists({ checkFalsy: true })
-    .withMessage("Display name is required")
+    .withMessage("نام نمایشی اجباری است.")
     .bail()
     .isString()
-    .withMessage("Display name must be a string")
+    .withMessage("نام نمایشی باید رشته باشد.")
     .bail()
     .trim()
     .isLength({ min: 3, max: 30 })
-    .withMessage("Display name must be between 3 and 30 characters"),
+    .withMessage("نام نمایشی باید بین ۳ تا ۳۰ کاراکتر باشد."),
 
   body("email")
     .exists({ checkFalsy: true })
-    .withMessage("Email is required")
+    .withMessage("ایمیل اجباری است.")
     .bail()
     .isString()
-    .withMessage("Email must be a string")
+    .withMessage("ایمیل باید رشته باشد.")
     .bail()
     .trim()
     .normalizeEmail()
     .isEmail()
-    .withMessage("Email must be a valid email"),
+    .withMessage("ایمیل باید با فرمت صحیح باشد."),
 
   body("password")
     .exists({ checkFalsy: true })
-    .withMessage("Password is required")
+    .withMessage("پسورد اجباری است.")
     .bail()
     .isString()
-    .withMessage("Password must be a string")
+    .withMessage("پسورد باید رشته باشد.")
     .bail()
     .isLength({ min: 6 })
-    .withMessage("Password must be at least 6 characters"),
+    .withMessage("پسورد باید حداقل ۶ کاراکتر باشد."),
 ];
 
 export const loginValidator = [
   body("email")
     .exists({ checkFalsy: true })
-    .withMessage("Email is required")
+    .withMessage("ایمیل اجباری است.")
     .bail()
     .isString()
-    .withMessage("Email must be a string")
+    .withMessage("ایمیل باید رشته باشد.")
     .bail()
     .trim()
     .normalizeEmail()
     .isEmail()
-    .withMessage("Email must be a valid email"),
+    .withMessage("ایمیل باید با فرمت صحیح باشد."),
 
   body("password")
     .exists({ checkFalsy: true })
-    .withMessage("Password is required")
+    .withMessage("پسورد اجباری است.")
     .bail()
     .isString()
-    .withMessage("Password must be a string")
+    .withMessage("پسورد باید رشته باشد.")
     .bail()
     .isLength({ min: 6 })
-    .withMessage("Password must be at least 6 characters"),
+    .withMessage("پسورد باید حداقل ۶ کاراکتر باشد."),
 ];

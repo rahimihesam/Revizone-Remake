@@ -11,7 +11,7 @@ export const register = asyncHandler(async (req, res) => {
   if (emailExists) {
     return res.status(409).json({
       success: false,
-      message: "Email is already exists",
+      message: "ایمیل وجود دارد.",
     });
   }
 
@@ -27,7 +27,7 @@ export const register = asyncHandler(async (req, res) => {
 
   return res.status(201).json({
     success: true,
-    message: "User registred successfully",
+    message: "کاربر با موفقیت ساخته شد.",
     user,
   });
 });
@@ -40,7 +40,7 @@ export const login = asyncHandler(async (req, res) => {
   if (!user) {
     return res.status(409).json({
       success: false,
-      message: "Invalid email or password",
+      message: "ایمیل یا پسورد اشتباه است.",
     });
   }
 
@@ -49,7 +49,7 @@ export const login = asyncHandler(async (req, res) => {
   if (!isPasswordMatch) {
     return res.status(409).json({
       success: false,
-      message: "Invalid email or password",
+      message: "ایمیل یا پسورد اشتباه است.",
     });
   }
 
@@ -57,7 +57,7 @@ export const login = asyncHandler(async (req, res) => {
 
   return res.status(200).json({
     success: true,
-    message: "User login successfully",
+    message: "کاربر با موفقیت وارد شد.",
     user,
   });
 });
