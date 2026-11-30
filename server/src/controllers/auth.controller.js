@@ -4,7 +4,7 @@ import { asyncHandler } from "#utils/asyncHandler.js";
 import { createUser, findUserByEmail, findUserById } from "#services/auth.service.js";
 
 export const register = asyncHandler(async (req, res) => {
-  const { display_name, email, password, role } = req.body;
+  const { display_name, email, password } = req.body;
 
   const emailExists = await findUserByEmail(email);
 
@@ -21,7 +21,6 @@ export const register = asyncHandler(async (req, res) => {
     display_name,
     email,
     password: hashedPassword,
-    role,
   });
 
   const user = await findUserById(newUser);
