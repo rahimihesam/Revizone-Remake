@@ -14,7 +14,7 @@ export const registerValidator = [
 
   body("email")
     .exists({ checkFalsy: true })
-    .withMessage("Eamil is required")
+    .withMessage("Email is required")
     .bail()
     .isString()
     .withMessage("Email must be a string")
@@ -33,17 +33,12 @@ export const registerValidator = [
     .bail()
     .isLength({ min: 6 })
     .withMessage("Password must be at least 6 characters"),
-
-  body("role")
-    .exists({ checkFalsy: true })
-    .isIn(["user", "critic_movie", "critic_series", "critic_game"])
-    .withMessage("Role must be one of: user, critic_movie, critic_series, critic_game"),
 ];
 
 export const loginValidator = [
   body("email")
     .exists({ checkFalsy: true })
-    .withMessage("Eamil is required")
+    .withMessage("Email is required")
     .bail()
     .isString()
     .withMessage("Email must be a string")
