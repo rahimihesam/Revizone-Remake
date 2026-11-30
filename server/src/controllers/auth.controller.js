@@ -4,14 +4,14 @@ import { asyncHandler } from "#utils/asyncHandler.js";
 import { createUser, findUserByEmail, findUserById } from "#services/auth.service.js";
 
 export const register = asyncHandler(async (req, res) => {
-  const { display_name, email, password, role } = req.body;
+  const { display_name, email, password } = req.body;
 
   const emailExists = await findUserByEmail(email);
 
   if (emailExists) {
     return res.status(409).json({
       success: false,
-      message: "Email is already exists",
+      message: "ایمیل وجود دارد.",
     });
   }
 
@@ -21,14 +21,13 @@ export const register = asyncHandler(async (req, res) => {
     display_name,
     email,
     password: hashedPassword,
-    role,
   });
 
   const user = await findUserById(newUser);
 
   return res.status(201).json({
     success: true,
-    message: "User registred successfully",
+    message: "کاربر با موفقیت ساخته شد.",
     user,
   });
 });
@@ -41,7 +40,7 @@ export const login = asyncHandler(async (req, res) => {
   if (!user) {
     return res.status(409).json({
       success: false,
-      message: "Invalid email or password",
+      message: "ایمیل یا پسورد اشتباه است.",
     });
   }
 
@@ -50,7 +49,7 @@ export const login = asyncHandler(async (req, res) => {
   if (!isPasswordMatch) {
     return res.status(409).json({
       success: false,
-      message: "Invalid email or password",
+      message: "ایمیل یا پسورد اشتباه است.",
     });
   }
 
@@ -58,7 +57,7 @@ export const login = asyncHandler(async (req, res) => {
 
   return res.status(200).json({
     success: true,
-    message: "User login successfully",
+    message: "کاربر با موفقیت وارد شد.",
     user,
   });
 });

@@ -11,15 +11,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     role ENUM(
         'user',
-        'critic_movie',
-        'critic_series',
-        'critic_game'
+        'admin'
     ) NOT NULL DEFAULT 'user',
-    critic_status ENUM(
-    	'none',
-        'pending',
-        'approved',
-        'rejected'
-    ) NOT NULL DEFAULT 'none',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
