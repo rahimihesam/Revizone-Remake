@@ -6,6 +6,8 @@ import UsersTable from '../components/panel/UsersTable'
 import ReviewList from '../components/panel/ReviewList'
 import EditUserModal from '../components/panel/EditUserModal'
 import EditReviewModal from '../components/panel/EditReviewModal'
+import MyActivity from '../components/panel/MyActivity'
+import { activityTabs } from '../components/panel/activityTabs'
 import '../styles/panel.css'
 
 const KINDS = {
@@ -20,6 +22,7 @@ const tabs = [
   ['film', 'منتقدان فیلم', 'fa-film'],
   ['series', 'منتقدان سریال', 'fa-tv'],
   ['game', 'منتقدان بازی', 'fa-gamepad'],
+  ...activityTabs.map((t) => [t.id, t.label, t.icon]),
 ]
 const statusFilters = [['all', 'همه'], ['pending', 'در انتظار'], ['published', 'منتشرشده'], ['rejected', 'ردشده'], ['draft', 'پیش‌نویس']]
 
@@ -162,6 +165,8 @@ export default function AdminDashboard() {
             <ReviewList items={filteredReviews} {...reviewActions} />
           </section>
         )}
+
+        {activityTabs.some((t) => t.id === tab) && <MyActivity key={tab} tab={tab} />}
 
         {KINDS[tab] && (
           <>
