@@ -23,7 +23,7 @@ export function roleHome(role) {
       critic_film: '/critic/film',
       critic_series: '/critic/series',
       critic_game: '/critic/game',
-    }[role] || '/'
+    }[role] || '/dashboard'
   )
 }
 
@@ -115,9 +115,39 @@ export function AuthProvider({ children }) {
   )
   const removeUser = useCallback((id) => saveUsers(users.filter((u) => u.id !== id)), [users, saveUsers])
 
+  const updateProfile = useCallback(
+    ({ name, email, currentPassword }) => {
+      const me = users.find((u) => u.id === sessionId)
+      const nextName = name.trim()
+      const nextEmail = email.trim()
+      if (!me) return { ok: false, error: 'ابتدا وارد شوید.' }
+      if (nextName.length < 2) return { ok: false, error: 'نام باید حداقل ۲ کاراکتر باشد.' }
+      if (!/^\S+@\S+\.\S+$/.test(nextEmail)) return { ok: false, error: 'ایمیل معتبر نیست.' }
+      if (nextEmail.toLowerCase() !== me.email.toLowerCase()) {
+        if (currentPassword !== me.password) return { ok: false, error: 'رمز عبور فعلی اشتباه است.' }
+        if (users.some((u) => u.id !== me.id && u.email.toLowerCase() === nextEmail.toLowerCase()))
+          return { ok: false, error: 'این ایمیل قبلاً ثبت شده است.' }
+      }
+      updateUser(me.id, { name: nextName, email: nextEmail })
+      return { ok: true }
+    },
+    [users, sessionId, updateUser],
+  )
+
+  const changePassword = useCallback(
+    (current, next) => {
+      const me = users.find((u) => u.id === sessionId)
+      if (!me || current !== me.password) return { ok: false, error: 'رمز عبور فعلی اشتباه است.' }
+      if (next.length < 6) return { ok: false, error: 'رمز عبور باید حداقل ۶ کاراکتر باشد.' }
+      updateUser(me.id, { password: next })
+      return { ok: true }
+    },
+    [users, sessionId, updateUser],
+  )
+
   const value = useMemo(
-    () => ({ user, users, login, register, logout, updateUser, removeUser }),
-    [user, users, login, register, logout, updateUser, removeUser],
+    () => ({ user, users, login, register, logout, updateUser, removeUser, updateProfile, changePassword }),
+    [user, users, login, register, logout, updateUser, removeUser, updateProfile, changePassword],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
