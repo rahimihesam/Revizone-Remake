@@ -16,6 +16,7 @@ import AdminDashboard from './pages/AdminDashboard'
 import CriticFilm from './pages/CriticFilm'
 import CriticSeries from './pages/CriticSeries'
 import CriticGame from './pages/CriticGame'
+import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/common/ProtectedRoute'
 import { AuthProvider } from './context/AuthContext'
 
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
+          <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
           <Route path="critic/film" element={<ProtectedRoute roles={['critic_film', 'admin']}><CriticFilm /></ProtectedRoute>} />
           <Route path="critic/series" element={<ProtectedRoute roles={['critic_series', 'admin']}><CriticSeries /></ProtectedRoute>} />

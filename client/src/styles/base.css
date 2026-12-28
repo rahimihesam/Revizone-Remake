@@ -834,3 +834,40 @@
         cursor: pointer;
         font-weight: 500;
       }
+
+      /* logged-in buttons need more room: switch to the drawer menu before they overlap the nav */
+      @media (max-width: 1150px) {
+        nav.primary {
+          display: none;
+        }
+        .header-actions .js-drawer-open {
+          display: inline-flex;
+        }
+      }
+
+      /* phones: logo only, and icon-only account buttons (text stays for screen readers) */
+      @media (max-width: 560px) {
+        header .site-name {
+          display: none;
+        }
+        header .header-actions {
+          gap: 6px;
+        }
+        header .rz-header-link {
+          width: 40px;
+          height: 40px;
+          padding: 0;
+          justify-content: center;
+          gap: 0;
+        }
+        header .rz-header-link i {
+          display: inline-block;
+        }
+        header .rz-header-link span {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+      }

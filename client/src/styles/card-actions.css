@@ -1,0 +1,125 @@
+/* ========== Like / Save ========== */
+.card-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+.card-wrap:hover { transform: translateY(-4px); }
+.card-wrap > a { flex: 1; }
+
+/* the wrapper lifts now, so the buttons move together with the card */
+.card-wrap > .card:hover,
+.card-wrap > .top-item:hover { transform: none; }
+.card-wrap:hover > .card,
+.card-wrap:hover > .top-item,
+.card-wrap:hover > .article { background: var(--hover); }
+
+.card-actions {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+}
+.card-wrap-review .card-actions { top: 10px; left: 10px; }
+.card-wrap-top .card-actions { left: 10px; top: 50%; translate: 0 -50%; }
+.card-wrap-top > .top-item { padding-left: 94px; }
+.card-wrap-article .card-actions { left: 10px; bottom: 10px; }
+.card-wrap-article .a-text { padding-bottom: 54px; }
+
+.action {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 146, 90, 0.35);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, scale 0.15s;
+}
+.action:hover { border-color: var(--accent); }
+.action:active { scale: 0.88; }
+.action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.action svg {
+  width: 19px;
+  height: 19px;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: fill 0.2s;
+}
+.action.is-active svg { fill: currentColor; }
+.action-like.is-active { color: #e5484d; }
+.action-save.is-active { color: var(--accent); }
+
+/* heart: pop + ring + sparks */
+.action-like.anim-on svg { animation: heart-pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.action-like.anim-on::before,
+.action-like.anim-on::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.action-like.anim-on::before {
+  inset: 0;
+  border: 2px solid #e5484d;
+  animation: ring 0.5s ease-out forwards;
+}
+.action-like.anim-on::after {
+  width: 4px;
+  height: 4px;
+  top: 16px;
+  left: 16px;
+  animation: sparks 0.6s ease-out forwards;
+}
+
+/* bookmark: drops in and settles */
+.action-save.anim-on svg { animation: bookmark-drop 0.55s ease-out; }
+
+.action.anim-off svg { animation: shrink 0.25s ease; }
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  20% { transform: scale(0.5); }
+  60% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@keyframes ring {
+  from { transform: scale(0.5); opacity: 1; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@keyframes sparks {
+  from {
+    opacity: 1;
+    box-shadow: 0 -10px #e5484d, 9px -5px #b8925a, 9px 5px #e5484d,
+      0 10px #b8925a, -9px 5px #e5484d, -9px -5px #b8925a;
+  }
+  to {
+    opacity: 0;
+    box-shadow: 0 -27px #e5484d, 23px -13px #b8925a, 23px 13px #e5484d,
+      0 27px #b8925a, -23px 13px #e5484d, -23px -13px #b8925a;
+  }
+}
+@keyframes bookmark-drop {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-7px) scale(0.9, 1.15); }
+  60% { transform: translateY(3px) scale(1.15, 0.85); }
+  80% { transform: translateY(-1px) scale(0.97, 1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes shrink {
+  50% { transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-wrap,
+  .action { transition: none; }
+  .action svg { animation: none !important; }
+  .action::before,
+  .action::after { display: none; }
+}
