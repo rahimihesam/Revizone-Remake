@@ -1,4 +1,4 @@
-# Revizone
+# Revizone.
 
 A Persian (RTL) website for **movie, TV series and game reviews**, with analytical articles, critic panels and an admin dashboard.
 

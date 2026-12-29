@@ -23,4 +23,15 @@ CREATE TABLE users (
       'rejected'
   ) NOT NULL DEFAULT 'none',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  
+CREATE TABLE admins (
+                        id INT AUTO_INCREMENT PRIMARY KEY,
+                        user_id INT NOT NULL UNIQUE,
+                        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                        CONSTRAINT fk_admins_userId
+                            FOREIGN KEY (user_id)
+                                REFERENCES users(id)
+);
+=======
 );
